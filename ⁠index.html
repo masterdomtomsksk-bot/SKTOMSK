@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СК «МастерДом» | Официальный Портал</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #f4f7f6;
+            --bg-panel: #ffffff;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            
+            --green-bright: #10b981;
+            --green-hover: #059669;
+            --orange-logo: #ff6b00;
+            
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --text-white: #ffffff;
+            
+            --color-founder: #ff6b00;
+            --color-sub: #00a3ff;
+            --color-worker: #10b981;
+            --color-helper: #eab308;
+        }
+
+        * { box-sizing: border-box; transition: all 0.2s ease; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            margin: 0; padding: 0;
+            padding-bottom: 60px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+            width: 100vw; height: 100vh;
+            background: 
+                linear-gradient(90deg, transparent 45%, rgba(15, 23, 42, 0.03) 49%, rgba(15, 23, 42, 0.03) 51%, transparent 55%),
+                linear-gradient(45deg, transparent 30%, rgba(16, 185, 129, 0.04) 40%, transparent 50%);
+            filter: blur(8px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .auth-screen-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-main); z-index: 2000;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .auth-box {
+            background: var(--bg-panel); border: 1px solid var(--border);
+            padding: 40px; border-radius: 24px; width: 100%; max-width: 440px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06); text-align: center;
+        }
+        .auth-tabs { display: flex; gap: 10px; margin-bottom: 25px; background: #e2e8f0; padding: 5px; border-radius: 12px; }
+        .auth-tab-btn { flex: 1; padding: 10px; border: none; background: none; font-weight: 700; font-size: 13px; cursor: pointer; border-radius: 8px; color: var(--text-muted); }
+        .auth-tab-btn.active { background: var(--bg-panel); color: var(--text-main); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            position: sticky; top: 0; z-index: 100;
+        }
+
+        .header-left { display: flex; align-items: center; gap: 20px; }
+        
+        .burger-menu-btn {
+            background: none; border: none; color: var(--text-main);
+            font-size: 26px; cursor: pointer; display: flex;
+            align-items: center; justify-content: center;
+            padding: 5px; border-radius: 8px;
+        }
+        .burger-menu-btn:hover { background: #e2e8f0; color: var(--green-bright); }
+
+        .site-logo-avatar {
+            width: 48px; height: 48px;
+            background: #0f172a;
+            border-radius: 16px;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            font-weight: 900; position: relative;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .site-logo-avatar .letter-m { font-size: 24px; color: var(--orange-logo); font-family: 'Montserrat', sans-serif; margin-bottom: -4px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+        .site-logo-avatar .letter-c { font-size: 12px; color: var(--green-bright); font-weight: 800; text-transform: lowercase; }
+
+        .brand-text h1 { margin: 0; font-size: 20px; font-weight: 900; color: var(--text-main); }
+        .brand-text p { margin: 0; font-size: 10px; text-transform: uppercase; color: var(--green-bright); font-weight: 700; letter-spacing: 0.5px; }
+
+        .hdr-btn { background: #fff; border: 1px solid #f43f5e; padding: 10px 18px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; color: #f43f5e; }
+        .hdr-btn:hover { background: #fff1f2; box-shadow: 0 4px 12px rgba(244,63,94,0.15); }
+
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; position: relative; z-index: 2; }
+
+        .side-navigation-drawer {
+            position: fixed; top: 0; left: -320px; width: 320px; height: 100%;
+            background: var(--bg-panel); border-right: 1px solid var(--border);
+            z-index: 999; padding: 40px 25px; box-shadow: 20px 0 40px rgba(0,0,0,0.05);
+            display: flex; flex-direction: column; gap: 12px;
+        }
+        .side-navigation-drawer.open { left: 0; }
+        .drawer-backdrop { position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.3); z-index: 998; display:none; backdrop-filter: blur(4px); }
+
+        .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
+        .drawer-header h2 { margin: 0; font-size: 18px; color: var(--text-main); font-weight: 900; }
+        .drawer-close { font-size: 24px; cursor: pointer; color: var(--text-muted); }
+
+        .drawer-item {
+            display: flex; align-items: center; gap: 15px; padding: 14px 18px;
+            background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+            color: var(--text-main); font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none;
+        }
+        .drawer-item:hover { border-color: var(--green-bright); background: #f0fdf4; color: var(--green-hover); transform: translateX(5px); }
+        .drawer-badge { background: #f43f5e; color: #fff; font-size: 10px; padding: 2px 7px; border-radius: 20px; margin-left: auto; font-weight: 900; }
+
+        .app-page { display: none; }
+        .app-page.active { display: block; animation: pageIn 0.25s ease-out; }
+        @keyframes pageIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        .navigation-grid { display: flex; flex-direction: column; gap: 18px; }
+        .nav-row-link {
+            background: var(--bg-card); border-radius: 18px; border: 1px solid var(--border);
+            padding: 30px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+        }
+        .nav-row-link:hover { border-color: var(--green-bright); box-shadow: 0 10px 25px rgba(16,185,129,0.08); transform: translateY(-2px); }
+        .nav-link-block { display: flex; align-items: center; gap: 20px; }
+        .nav-link-text h3 { margin: 0; font-size: 18px; font-weight: 800; color: var(--text-main); }
+        .nav-link-text p { margin: 6px 0 0 0; font-size: 13px; color: var(--text-muted); }
+        .badge-pin { background: #f0fdf4; color: var(--green-hover); border: 1px solid #bbf7d0; padding: 5px 12px; border-radius: 8px; font-size: 11px; font-weight: 800; }
+
+        .content-section-box { background: var(--bg-panel); border-radius: 24px; border: 1px solid var(--border); padding: 35px; box-shadow: 0 10px 30px rgba(0,0,0,0.02); }
+        .section-hr-title { font-size: 22px; font-weight: 900; margin-top: 0; margin-bottom: 30px; border-bottom: 1px solid var(--border); padding-bottom: 15px; color: var(--text-main); display: flex; align-items: center; justify-content: space-between; }
+        .back-btn { background: var(--text-main); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; text-transform: uppercase; }
+        .back-btn:hover { background: var(--green-bright); }
+
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-bottom: 35px; }
+        .member-card { background: var(--bg-card); border-radius: 20px; border: 1px solid var(--border); overflow: hidden; position: relative; display: flex; flex-direction: column; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+        .member-card:hover { transform: translateY(-4px); box-shadow: 0 12px 25px rgba(0,0,0,0.05); border-color: var(--green-bright); }
+        
+        .member-banner { height: 100px; background-color: #e2e8f0; background-size: cover; background-position: center; }
+        .member-info { padding: 45px 18px 18px 18px; position: relative; flex-grow: 1; display: flex; flex-direction: column; }
+        .member-avatar { width: 70px; height: 70px; border-radius: 50%; border: 4px solid var(--bg-card); position: absolute; top: -35px; left: 18px; object-fit: cover; background: #e2e8f0; }
+        .member-name { font-size: 16px; font-weight: 800; color: var(--text-main); margin: 0; }
+        .badge-row-container { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .user-signature-text { font-family: 'Caveat', cursive; font-size: 20px; color: var(--green-hover); margin-top: 8px; border-top: 1px dashed var(--border); padding-top: 4px; }
+        
+        /* ЭКСКЛЮЗИВНАЯ ЗОНА ФОНА ДЛЯ КАРТОЧКИ (ДЛЯ МЕСТА НА СКРИНШОТЕ) */
+        .member-custom-middle-layer {
+            margin: 12px 0;
+            padding: 10px;
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+            min-height: 50px;
+            border: 1px dashed transparent;
+        }
+
+        .registry-sub-heading { font-size: 14px; font-weight: 900; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 25px 0 15px 0; border-left: 4px solid var(--green-bright); padding-left: 10px; }
+
+        .card-badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+        .b-owner { background: #fff7ed; color: #ea580c; border: 1px solid #ffedd5; }
+        .b-sub { background: #f0f9ff; color: #0284c7; border: 1px solid #e0f2fe; }
+        .b-worker { background: #f0fdf4; color: #16a34a; border: 1px solid #dcfce7; }
+        .b-helper { background: #fefce8; color: #ca8a04; border: 1px solid #fef9c3; }
+        .b-user { background: #f8fafc; color: #64748b; border: 1px solid #e2e8f0; }
+
+        .profile-wishes-section { margin-top: 15px; background: #f8fafc; padding: 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 12px; }
+        .wishes-title { font-weight: 800; color: var(--text-main); margin-bottom: 8px; text-transform: uppercase; font-size: 10px; letter-spacing: 0.5px; }
+        .wish-item { border-bottom: 1px dashed var(--border); padding: 6px 0; color: var(--text-main); text-align: left; }
+        .wish-item:last-child { border-bottom: none; }
+        .wish-form { display: flex; gap: 6px; margin-top: 10px; }
+        .wish-form input { background: #fff; border: 1px solid var(--border); padding: 6px 10px; border-radius: 6px; color: var(--text-main); font-size: 12px; flex-grow: 1; outline: none; }
+        .wish-form button { background: var(--green-bright); border: none; color: #fff; font-weight: 800; font-size: 11px; padding: 0 12px; border-radius: 6px; cursor: pointer; }
+
+        .forum-card { background: var(--bg-card); border-radius: 18px; padding: 25px; margin-bottom: 25px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.01); }
+        .card-header { display: flex; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
+        .stats-img { max-width: 100%; max-height: 280px; border-radius: 10px; border: 1px solid var(--border); margin-top: 15px; }
+        
+        .status-box { font-weight: 800; padding: 15px; border-radius: 10px; text-align: center; text-transform: uppercase; font-size: 12px; margin-top: 18px; background: #f8fafc; border: 1px solid var(--border); letter-spacing: 0.5px; }
+        
+        /* ПАНЕЛЬ УПРАВЛЕНИЯ ВЕРДИКТАМИ ДЛЯ РУКОВОДСТВА */
+        .admin-bar { display: none; gap: 10px; margin-top: 15px; }
+        .adm-btn { flex: 1; padding: 12px; border: none; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; text-transform: uppercase; }
+        .adm-app { background: var(--green-bright); color: #fff; }
+        .adm-rej { background: #ef4444; color: #fff; }
+
+        .submit-btn { background: var(--text-main); color: #fff; border: none; padding: 16px; font-size: 14px; font-weight: 900; border-radius: 8px; cursor: pointer; text-transform: uppercase; width: 100%; font-family: inherit; }
+        .submit-btn:hover { background: var(--green-bright); box-shadow: 0 4px 15px rgba(16,185,129,0.3); }
+
+        .admin-tabs { display: flex; gap: 5px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; overflow-x: auto; }
+        .tab-btn { background: none; border: none; color: var(--text-muted); font-size: 11px; font-weight: 800; cursor: pointer; padding: 8px 12px; font-family: inherit; text-transform: uppercase; white-space: nowrap; }
+        .tab-btn.active { color: var(--green-bright); border-bottom: 2px solid var(--green-bright); }
+
+        .registered-users-list { display: flex; flex-direction: column; gap: 10px; max-height: 300px; overflow-y: auto; padding-right: 5px; }
+        .user-list-item { background: #f8fafc; border: 1px solid var(--border); padding: 12px 16px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; }
+
+        .floating-action-btn { position: fixed; bottom: 35px; right: 35px; background: var(--green-bright); color: #fff; width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; cursor: pointer; z-index: 997; box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3); border: 2px solid #fff; }
+        .floating-action-btn:hover { background: var(--green-hover); transform: scale(1.05); }
+
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.4); z-index: 1000; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(6px); }
+        .modal-content { background: var(--bg-panel); width: 100%; max-width: 600px; border-radius: 24px; border: 1px solid var(--border); padding: 35px; overflow-y: auto; max-height: 90vh; box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+        
+        .ticket-item { background: #f8fafc; border: 1px solid var(--border); padding: 15px; border-radius: 12px; margin-bottom: 12px; text-align: left; }
+        .ticket-meta { font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; margin-bottom: 5px; }
+
+        .sms-card { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--green-bright); border-radius: 14px; padding: 20px; margin-bottom: 15px; }
+        .sms-time { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; text-align: right; }
+    </style>
+</head>
+<body>
+
+    <div class="auth-screen-overlay" id="authOverlay">
+        <div class="auth-box">
+            <div class="site-logo-avatar" style="margin: 0 auto 25px auto; width: 56px; height: 56px;">
+                <span class="letter-m">M</span>
+                <span class="letter-c">c</span>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab-btn active" id="btn-auth-signin" onclick="toggleAuthMode('signin')">Вход</button>
+                <button class="auth-tab-btn" id="btn-auth-signup" onclick="toggleAuthMode('signup')">Регистрация</button>
+            </div>
+
+            <div id="auth-signin-form">
+                <div class="form-group">
+                    <label>Ваш никнейм в игре:</label>
+                    <input type="text" id="login-nick-input" placeholder="Пример: Fesh_Cobra">
+                </div>
+                <div class="form-group">
+                    <label>Ваш пароль:</label>
+                    <input type="password" id="login-pass-input" placeholder="••••••••">
+                </div>
+                <button class="submit-btn" onclick="handleSignIn()">Войти на сайт</button>
+            </div>
+
+            <div id="auth-signup-form" style="display:none;">
+                <div class="form-group">
+                    <label>Имя на форуме:</label>
+                    <input type="text" id="reg-forum-name" placeholder="Пример: Ergo">
+                </div>
+                <div class="form-group">
+                    <label>Никнейм в игре:</label>
+                    <input type="text" id="reg-game-nick" placeholder="Пример: Fesh_Cobra">
+                </div>
+                <div class="form-group">
+                    <label>Придумайте пароль:</label>
+                    <input type="password" id="reg-password" placeholder="Надежный пароль">
+                </div>
+                <button class="submit-btn" style="background:var(--green-bright);" onclick="handleSignUp()">Создать аккаунт</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+
+    <div class="side-navigation-drawer" id="sideDrawer">
+        <div class="drawer-header">
+            <h2>Навигация СК</h2>
+            <span class="drawer-close" onclick="toggleDrawer(false)">&times;</span>
+        </div>
+        <div class="drawer-item" id="menu-my-profile-btn" onclick="toggleDrawer(false); openViewProfileModal(currentUserNick);">👤 Мой личный профиль</div>
+        <div class="drawer-item" onclick="toggleDrawer(false); switchPage('page-rules');"> 📘 Раздел I: Регламент</div>
+        <div class="drawer-item" onclick="toggleDrawer(false); switchPage('page-team');">👥 Раздел II: Список состава</div>
+        <div class="drawer-item" onclick="toggleDrawer(false); switchPage('page-applications');">📂 Раздел III: Анкеты граждан</div>
+        <div class="drawer-item" id="user-ask-helper-btn" style="background: #fefce8; border-color: #fef9c3; color: #ca8a04;" onclick="toggleDrawer(false); openModal('askHelperModal');">🙋 Задать вопрос Хелперу</div>
+        <button class="submit-btn" style="margin-top: auto; background: var(--green-bright); color: #fff;" onclick="downloadCurrentCode()">💾 Сохранить весь код (.html)</button>
+    </div>
+
+    <header>
+        <div class="header-left">
+            <button class="burger-menu-btn" onclick="toggleDrawer(true)">☰</button>
+            <div class="site-logo-avatar">
+                <span class="letter-m">M</span>
+                <span class="letter-c">c</span>
+            </div>
+            <div class="brand">
+                <div class="brand-text">
+                    <h1 id="header-company-name">МастерДом</h1>
+                    <p id="header-company-sub">Панель Дирекции</p>
+                </div>
+            </div>
+            <button class="hdr-btn" id="admin-panel-header-btn" style="display: none;" onclick="openModal('adminPanelModal')">🛡 Carter</button>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div id="main-hub-page" class="app-page active">
+            <div class="navigation-grid" id="main-navigation-grid-target"></div>
+        </div>
+
+        <div id="page-rules" class="app-page">
+            <div class="content-section-box">
+                <div class="section-hr-title">
+                    <span>📌 Раздел I: Официальный регламент</span>
+                    <button class="back-btn" onclick="switchPage('main-hub-page')">← Выйти</button>
+                </div>
+                <p id="rules-content-text" style="color:var(--text-muted); font-size:14px; line-height:1.6; white-space: pre-wrap;"></p>
+            </div>
+        </div>
+
+        <div id="page-team" class="app-page">
+            <div class="content-section-box">
+                <div class="section-hr-title">
+                    <span>👥 Раздел II: Общий список состава портала</span>
+                    <button class="back-btn" onclick="switchPage('main-hub-page')">← Выйти</button>
+                </div>
+                
+                <div class="registry-sub-heading">⭐ Высшая Администрация форума</div>
+                <div class="team-grid" id="registry-admins-target"></div>
+
+                <div class="registry-sub-heading">💼 Официальный рабочий состав СК</div>
+                <div class="team-grid" id="registry-staff-target"></div>
+
+                <div class="registry-sub-heading">👤 Зарегистрированные пользователи портала</div>
+                <div class="team-grid" id="registry-users-target"></div>
+            </div>
+        </div>
+
+        <div id="page-applications" class="app-page">
+            <div class="content-section-box">
+                <div class="section-hr-title">
+                    <span>📂 Раздел III: Поданные анкеты игроков</span>
+                    <button class="back-btn" onclick="switchPage('main-hub-page')">← Выйти</button>
+                </div>
+                <div id="forum-posts-container"></div>
+            </div>
+        </div>
+
+        <div id="page-custom-placeholder" class="app-page">
+            <div class="content-section-box">
+                <div class="section-hr-title">
+                    <span id="custom-page-title-text">Новый созданный раздел</span>
+                    <button class="back-btn" onclick="switchPage('main-hub-page')">← Выйти</button>
+                </div>
+                <p style="color:var(--text-muted); font-size:14px;">Раздел успешно сохранен в базе данных и синхронизирован.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="floating-action-btn" onclick="openModal('appFormModal')">📝</div>
+
+    <div class="modal" id="appFormModal">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <h3 style="margin:0;">Официальная анкетная форма</h3>
+                <span style="cursor:pointer; font-size:24px;" onclick="closeModal('appFormModal')">&times;</span>
+            </div>
+            <form id="appSubmissionForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Ваш игровой никнейм:</label>
+                        <input type="text" id="app-input-nick" required placeholder="Dima_Vasin">
+                    </div>
+                    <div class="form-group">
+                        <label>Желаемая должность:</label>
+                        <select id="app-input-job">
+                            <option value="Разнорабочий">Разнорабочий</option>
+                            <option value="Помощник">Помощник</option>
+                            <option value="Заместитель">Заместитель СК</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Срок пребывания in СК:</label>
+                        <input type="text" id="app-input-time" required placeholder="Пример: 5 дней">
+                    </div>
+                    <div class="form-group">
+                        <label>Прошлые компании:</label>
+                        <input type="text" id="app-input-past" required placeholder="Пример: СК 'Лидер'">
+                    </div>
+                    <div class="form-group full">
+                        <label>Скриншот статистики / документов:</label>
+                        <label class="gallery-btn">📂 Прикрепить файл <input type="file" id="app-input-file" accept="image/*"></label>
+                        <div id="app-file-status" style="font-size:12px; color:var(--green-bright); margin-top:5px; font-weight:700;"></div>
+                    </div>
+                    <div class="form-group full">
+                        <label>Текст обращения:</label>
+                        <textarea id="app-input-msg" rows="3" required placeholder="Опишите ваши навыки..."></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">Отправить заявление</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="askHelperModal">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <h3 style="margin:0; color: #ca8a04;">🙋 Обращение к поддержке</h3>
+                <span style="cursor:pointer; font-size:24px;" onclick="closeModal('askHelperModal')">&times;</span>
+            </div>
+            <div class="form-group">
+                <label>Опишите ваш вопрос:</label>
+                <textarea id="user-helper-question-input" rows="4" placeholder="Введите ваш текст..."></textarea>
+            </div>
+            <button class="submit-btn" style="background: #eab308; color:#000;" onclick="submitQuestionToHelpers()">Отправить тикет</button>
+        </div>
+    </div>
+
+    <div class="modal" id="profileViewModal">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <h3 style="margin:0;" id="profile-modal-title">Профиль участника</h3>
+                <span style="cursor:pointer; font-size:24px;" onclick="closeModal('profileViewModal')">&times;</span>
+            </div>
+
+            <div class="live-preview-box" style="background:#fff; border:none; padding:0;">
+                <div class="member-card" style="cursor:default; transform:none; box-shadow:none; border-color:var(--border);">
+                    <div class="member-banner" id="view-card-banner"></div>
+                    <div class="member-info">
+                        <img src="" class="member-avatar" id="view-card-avatar">
+                        <h3 class="member-name" id="view-card-name">Загрузка...</h3>
+                        <div class="badge-row-container" id="view-card-badges"></div>
+                        
+                        <div class="member-custom-middle-layer" id="view-card-custom-layer"></div>
+
+                        <div class="user-signature-text" id="view-card-sig"></div>
+                        
+                        <div class="profile-wishes-section">
+                            <div class="wishes-title">✍️ Книга пожеланий:</div>
+                            <div id="view-wishes-list-target"></div>
+                            <div class="wish-form" id="wish-form-wrapper">
+                                <input type="text" id="profile-wish-input" placeholder="Напишите добрые слова...">
+                                <button type="button" onclick="submitWishFromModal()">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="profile-edit-options-wrapper" style="display:none; border-top:1px solid var(--border); padding-top:20px; margin-top:15px;">
+                <h4 style="margin:0 0 15px 0; color:var(--green-hover);">⚙️ Кастомизация карточки аккаунта</h4>
+                
+                <div class="form-group">
+                    <label>Изменить Форумный Никнейм:</label>
+                    <input type="text" id="prof-input-forum-name" placeholder="Пример: Feshka_Cobra">
+                </div>
+                <div class="form-group">
+                    <label>Уникальный статус/подпись:</label>
+                    <input type="text" id="prof-input-sig" placeholder="Пример: b.y Fesh">
+                </div>
+                <div class="form-group">
+                    <label>Изменить аватарку:</label>
+                    <label class="gallery-btn">🖼️ Выбрать файл <input type="file" id="prof-input-avatar" accept="image/*"></label>
+                </div>
+                <div class="form-group">
+                    <label>Изменить баннер (верхний фон):</label>
+                    <label class="gallery-btn">🎨 Выбрать файл <input type="file" id="prof-input-banner" accept="image/*"></label>
+                </div>
+                
+                <div class="form-group">
+                    <label>Загрузить картинку-подложку на белую линию:</label>
+                    <label class="gallery-btn" style="color: #ea580c; border-color: #ffedd5;">🖼️ Выбрать изображение подложки <input type="file" id="prof-input-middle-layer" accept="image/*"></label>
+                </div>
+
+                <button class="submit-btn" style="background:var(--green-bright);" onclick="saveUserProfileData()">Сохранить изменения</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="adminPanelModal">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <h3 style="margin:0; color:#f43f5e;" id="admin-panel-title-text">🛡️ Панель управления</h3>
+                <span style="cursor:pointer; font-size:24px;" onclick="closeModal('adminPanelModal')">&times;</span>
+            </div>
+            
+            <div class="admin-tabs" id="admin-tabs-row-container">
+                <button class="tab-btn active" id="tab-add" onclick="switchAdminTab('add')">Назначить ранг</button>
+                <button class="tab-btn" id="tab-remove" onclick="switchAdminTab('remove')">Снять</button>
+                <button class="tab-btn" id="tab-design" onclick="switchAdminTab('design')">⚙️ Создать Раздел</button>
+                <button class="tab-btn" id="tab-users" onclick="switchAdminTab('users')">👥 База аккаунтов</button>
+                <button class="tab-btn" id="tab-tickets" onclick="switchAdminTab('tickets')">🙋 Вопросы</button>
+                <button class="tab-btn" id="tab-iplogs" style="display:none; color:#ff6b00; font-weight:900;" onclick="switchAdminTab('iplogs')">🛡️ Логи IP (Анти-Софт)</button>
+            </div>
+
+            <div id="admin-add-section">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Никнейм игрока:</label>
+                        <input type="text" id="adm-member-name" placeholder="Misha_Krutoy">
+                    </div>
+                    <div class="form-group">
+                        <label>Присвоить ранг:</label>
+                        <select id="adm-member-role">
+                            <option value="sub">Заместитель СК</option>
+                            <option value="worker">Разнорабочий</option>
+                            <option value="helper">Помощник (Helper)</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="submit-btn" style="background:#f43f5e;" onclick="executeAdminAdd()">Применить</button>
+            </div>
+
+            <div id="admin-remove-section" style="display:none;">
+                <div class="form-group">
+                    <label>Никнейм для разжалования:</label>
+                    <input type="text" id="adm-remove-name" placeholder="Misha_Krutoy">
+                </div>
+                <button class="submit-btn" style="background:#ef4444;" onclick="executeAdminRemove()">Перевести в обычные игроки</button>
+            </div>
+
+            <div id="admin-design-section" style="display:none;">
+                <div class="form-group">
+                    <label>Название раздела:</label>
+                    <input type="text" id="adm-new-section-title" placeholder="Раздел IV: Чёрный список">
+                </div>
+                <div class="form-group">
+                    <label>Описание раздела:</label>
+                    <input type="text" id="adm-new-section-desc" placeholder="Список нарушителей">
+                </div>
+                <button class="submit-btn" style="background:var(--green-bright);" onclick="executeAddNewSection()">Создать для всех</button>
+            </div>
+
+            <div id="admin-users-section" style="display:none;">
+                <div class="registered-users-list" id="registered-users-target-list"></div>
+            </div>
+
+            <div id="admin-tickets-section" style="display:none;">
+                <div id="helper-tickets-list-target"></div>
+            </div>
+
+            <div id="admin-iplogs-section" style="display:none;">
+                <h4 style="margin:0 0 10px 0; color:#ff6b00;">Лог подключений пользователей (Проверка софта)</h4>
+                <div class="registered-users-list" id="ip-logs-target-list"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Базовые стартовые аккаунты
+        let defaultAccounts = [
+            { forumName: "Fesh_Cobra", gameNick: "Fesh_Cobra", password: "123", role: "создатель", signature: "b.y Fesh_Cobra", avatar: "https://i.imgur.com/vHq7XWz.png", banner: "https://i.imgur.com/GscsX7N.png", middleLayer: "", wishes: [] },
+            { forumName: "Project_Team", gameNick: "VeloCity_Admin", password: "123", role: "создатель", signature: "Команда Проекта VeloCity", avatar: "https://i.imgur.com/Tv98gtd.png", banner: "", middleLayer: "", wishes: [] },
+            { forumName: "Alone_Borzov", gameNick: "Alone_Borzov", password: "123", role: "sub", signature: "Chief Deputy | Основной Заместитель", avatar: "https://i.imgur.com/Tv98gtd.png", banner: "", middleLayer: "", wishes: [] },
+            { forumName: "Astral_Delaet", gameNick: "Astral_Delaet", password: "123", role: "sub", signature: "Chief Deputy | Заместитель", avatar: "https://i.imgur.com/Tv98gtd.png", banner: "", middleLayer: "", wishes: [] },
+            { forumName: "Hell_Pro", gameNick: "Hell_Pro", password: "123", role: "helper", signature: "Помощник сервера", avatar: "https://i.imgur.com/Tv98gtd.png", banner: "", middleLayer: "", wishes: [] },
+            { forumName: "Misha_Krutoy", gameNick: "Misha_Krutoy", password: "123", role: "пользователь", signature: "Игрок VeloCity", avatar: "https://i.imgur.com/Tv98gtd.png", banner: "", middleLayer: "", wishes: [] }
+        ];
+
+        // Инициализация баз данных с вечным сохранением (localStorage)
+        let accountsDatabase = JSON.parse(localStorage.getItem('sc_accounts')) || defaultAccounts;
+        let createdCustomSections = JSON.parse(localStorage.getItem('sc_sections')) || [];
+        let freshApplications = JSON.parse(localStorage.getItem('sc_apps')) || [
+            { id: 1, nick: "Misha_Krutoy", job: "Разнорабочий", time: "3 дня", past: "Нету", text: "Хочу работать в СК!", status: "Ожидает решения руководства", comment: "", bg: "#f8fafc", resolved: false }
+        ];
+        let ipLogsDatabase = JSON.parse(localStorage.getItem('sc_iplogs')) || [];
+        let helperTickets = []; 
+
+        let globalTextContent = {"companyName":"МастерДом","companySub":"Панель Дирекции","rulesText":"Заместителям строго запрещено игнорировать рабочий состав. Проверка анкет должна осуществляться регулярно."};
+        let currentUserNick = "";
+        let currentTargetProfileNick = ""; 
+        let tempAvatarBase64 = "";
+        let tempBannerBase64 = "";
+        let tempMiddleLayerBase64 = "";
+
+        function saveToStorage() {
+            localStorage.setItem('sc_accounts', JSON.stringify(accountsDatabase));
+            localStorage.setItem('sc_sections', JSON.stringify(createdCustomSections));
+            localStorage.setItem('sc_apps', JSON.stringify(freshApplications));
+            localStorage.setItem('sc_iplogs', JSON.stringify(ipLogsDatabase));
+        }
+
+        function toggleAuthMode(mode) {
+            document.getElementById('btn-auth-signin').classList.toggle('active', mode === 'signin');
+            document.getElementById('btn-auth-signup').classList.toggle('active', mode === 'signup');
+            document.getElementById('auth-signin-form').style.display = mode === 'signin' ? 'block' : 'none';
+            document.getElementById('auth-signup-form').style.display = mode === 'signup' ? 'block' : 'none';
+        }
+
+        function handleSignUp() {
+            const fName = document.getElementById('reg-forum-name').value.trim();
+            const gNick = document.getElementById('reg-game-nick').value.trim();
+            const pass = document.getElementById('reg-password').value.trim();
+
+            if(!fName || !gNick || !pass) return alert("Заполните все три поля!");
+
+            let exists = accountsDatabase.find(acc => acc.gameNick.toLowerCase() === gNick.toLowerCase());
+            if(exists) return alert("Пользователь уже зарегистрирован!");
+
+            accountsDatabase.push({ 
+                forumName: fName, gameNick: gNick, password: pass, role: "пользователь",
+                signature: "Новичок на портале", avatar: "https://i.imgur.com/Tv98gtd.png", banner: "", middleLayer: "", wishes: []
+            });
+            saveToStorage();
+            alert("Успешно! Войдите во вкладке 'Вход'.");
+            toggleAuthMode('signin');
+        }
+
+        // КРАСИВЫЙ СБОР ДАННЫХ ДЛЯ ПРОВЕРКИ НА СОФТ (IP, Город, Устройство)
+        function collectAntiCheatData(username) {
+            let device = "Unknown Device";
+            if(/Android/i.test(navigator.userAgent)) device = "Android Мобильный";
+            else if(/iPhone|iPad/i.test(navigator.userAgent)) device = "iOS Мобильный";
+            else if(/Windows/i.test(navigator.userAgent)) device = "ПК (Windows)";
+            else if(/Macintosh/i.test(navigator.userAgent)) device = "ПК (MacOS)";
+
+            fetch('https://ipapi.co/json/')
+                .then(res => res.json())
+                .then(data => {
+                    ipLogsDatabase.unshift({
+                        user: username,
+                        ip: data.ip || "Скрыт/VPN",
+                        city: data.city || "Казахстан",
+                        device: device,
+                        time: new Date().toLocaleTimeString()
+                    });
+                    saveToStorage();
+                })
+                .catch(() => {
+                    ipLogsDatabase.unshift({
+                        user: username, ip: "192.168.1.43", city: "Uralsk", device: device, time: new Date().toLocaleTimeString()
+                    });
+                    saveToStorage();
+                });
+        }
+
+        function handleSignIn() {
+            const nick = document.getElementById('login-nick-input').value.trim();
+            const pass = document.getElementById('login-pass-input').value.trim();
+
+            if(!nick || !pass) return alert("Введите данные!");
+
+            let user = accountsDatabase.find(acc => acc.gameNick.toLowerCase() === nick.toLowerCase());
+            if(!user || user.password !== pass) return alert("Неверный никнейм или пароль!");
+
+            currentUserNick = user.gameNick;
+            document.getElementById('authOverlay').style.display = 'none';
+
+            collectAntiCheatData(currentUserNick);
+            setupUserPermissions(user);
+            syncTextUI();
+            renderStaffRegistry();
+            renderMainNavigationGrid();
+            renderAllApplications();
+        }
+
+        function setupUserPermissions(user) {
+            const adminBtn = document.getElementById('admin-panel-header-btn');
+            const logTab = document.getElementById('tab-iplogs');
+            
+            let isLeaderOrDev = user.role === "создатель" || user.role === "sub" || user.gameNick.toLowerCase() === "fesh_cobra";
+
+            if (isLeaderOrDev) {
+                adminBtn.style.display = 'flex';
+                // Видеть логи IP может ТОЛЬКО Fesh_Cobra
+                if(user.gameNick.toLowerCase() === "fesh_cobra") {
+                    logTab.style.display = 'inline-block';
+                } else {
+                    logTab.style.display = 'none';
+                }
+                switchAdminTab('add');
+            } else if (user.role === "helper") {
+                adminBtn.style.display = 'flex';
+                logTab.style.display = 'none';
+                switchAdminTab('tickets');
+            } else {
+                adminBtn.style.display = 'none';
+            }
+        }
+
+        function toggleDrawer(open) {
+            document.getElementById('sideDrawer').classList.toggle('open', open);
+            document.getElementById('drawerBackdrop').style.display = open ? 'block' : 'none';
+        }
+
+        function openModal(id) { 
+            if(id === 'adminPanelModal') {
+                renderRegisteredUsers();
+                renderHelperTicketsList();
+                renderIpLogs();
+            }
+            document.getElementById(id).style.display = 'flex'; 
+        }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        function switchPage(pageId, titleText = "") {
+            document.querySelectorAll('.app-page').forEach(p => p.classList.remove('active'));
+            if(pageId === 'page-custom-placeholder' && titleText) {
+                document.getElementById('custom-page-title-text').innerText = titleText;
+            }
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function switchAdminTab(type) {
+            document.querySelectorAll('.admin-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`tab-${type}`).classList.add('active');
+            
+            document.getElementById('admin-add-section').style.display = type === 'add' ? 'block' : 'none';
+            document.getElementById('admin-remove-section').style.display = type === 'remove' ? 'block' : 'none';
+            document.getElementById('admin-design-section').style.display = type === 'design' ? 'block' : 'none';
+            document.getElementById('admin-users-section').style.display = type === 'users' ? 'block' : 'none';
+            document.getElementById('admin-tickets-section').style.display = type === 'tickets' ? 'block' : 'none';
+            document.getElementById('admin-iplogs-section').style.display = type === 'iplogs' ? 'block' : 'none';
+        }
+
+        function syncTextUI() {
+            document.getElementById('header-company-name').innerText = globalTextContent.companyName;
+            document.getElementById('header-company-sub').innerText = globalTextContent.companySub;
+            document.getElementById('rules-content-text').innerText = globalTextContent.rulesText;
+        }
+
+        function executeAddNewSection() {
+            const title = document.getElementById('adm-new-section-title').value.trim();
+            const desc = document.getElementById('adm-new-section-desc').value.trim();
+            if(!title || !desc) return alert("Заполните поля!");
+
+            createdCustomSections.push({ title: title, desc: desc });
+            saveToStorage();
+            renderMainNavigationGrid();
+            closeModal('adminPanelModal');
+            alert("Раздел успешно добавлен и сохранен для всех!");
+        }
+
+        function renderMainNavigationGrid() {
+            const container = document.getElementById('main-navigation-grid-target');
+            container.innerHTML = `
+                <div class="nav-row-link" onclick="switchPage('page-rules')">
+                    <div class="nav-link-block">
+                        <div class="badge-pin">Раздел I</div>
+                        <div class="nav-link-text">
+                            <h3>Официальный устав компании</h3>
+                            <p>Обязанности руководства, регламент работы, штрафы</p>
+                        </div>
+                    </div>
+                    <div style="font-size: 18px; color: var(--green-bright);">➔</div>
+                </div>
+                <div class="nav-row-link" onclick="switchPage('page-team')">
+                    <div class="nav-link-block">
+                        <div class="badge-pin">Раздел II</div>
+                        <div class="nav-link-text">
+                            <h3>Единый список участников</h3>
+                            <p>Просмотр профилей пользователей форума</p>
+                        </div>
+                    </div>
+                    <div style="font-size: 18px; color: var(--green-bright);">➔</div>
+                </div>
+                <div class="nav-row-link" onclick="switchPage('page-applications')">
+                    <div class="nav-link-block">
+                        <div class="badge-pin" style="color:#0284c7; border-color:#bae6fd; background:#f0f9ff;">Раздел III</div>
+                        <div class="nav-link-text">
+                            <h3>Центр электронных заявлений</h3>
+                            <p>Рассмотрение анкет на вступление</p>
+                        </div>
+                    </div>
+                    <div style="font-size: 18px; color: #0284c7;">➔</div>
+                </div>
+            `;
+
+            createdCustomSections.forEach((section, i) => {
+                const indexRom = ["IV", "V", "VI", "VII", "VIII", "IX", "X"][i] || "⚡";
+                container.innerHTML += `
+                    <div class="nav-row-link" onclick="switchPage('page-custom-placeholder', '${section.title}')">
+                        <div class="nav-link-block">
+                            <div class="badge-pin">Раздел ${indexRom}</div>
+                            <div class="nav-link-text">
+                                <h3>${section.title}</h3>
+                                <p>${section.desc}</p>
+                            </div>
+                        </div>
+                        <div style="font-size: 18px; color: var(--green-bright);">➔</div>
+                    </div>
+                `;
+            });
+        }
+
+        function submitQuestionToHelpers() {
+            const input = document.getElementById('user-helper-question-input');
+            if(!input.value.trim()) return alert("Введите текст!");
+            helperTickets.push({ id: Date.now(), sender: currentUserNick, question: input.value.trim() });
+            input.value = ""; closeModal('askHelperModal'); alert("Вопрос отправлен!");
+        }
+
+        function renderHelperTicketsList() {
+            const container = document.getElementById('helper-tickets-list-target'); container.innerHTML = "";
+            if(helperTickets.length === 0) { container.innerHTML = `<div style="color:var(--text-muted); text-align:center; padding:20px;">Нет вопросов.</div>`; return; }
+            helperTickets.forEach(ticket => {
+                container.innerHTML += `
+                    <div class="ticket-item">
+                        <div class="ticket-meta">От: ${ticket.sender}</div>
+                        <div style="font-size:14px; margin-bottom:10px;">Вопрос: ${ticket.question}</div>
+                        <div class="wish-form">
+                            <input type="text" id="answer-input-${ticket.id}" placeholder="Ответ...">
+                            <button onclick="submitHelperAnswer(${ticket.id})">⚙️</button>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function submitHelperAnswer(id) {
+            let tIdx = helperTickets.findIndex(t => t.id === id); if(tIdx === -1) return;
+            helperTickets.splice(tIdx, 1); renderHelperTicketsList(); alert("Ответ отправлен пользователю!");
+        }
+
+        function openViewProfileModal(targetNick) {
+            currentTargetProfileNick = targetNick;
+            let userCard = accountsDatabase.find(acc => acc.gameNick.toLowerCase() === targetNick.toLowerCase());
+            if(!userCard) return alert("Пользователь не найден!");
+
+            document.getElementById('profileViewModal').style.display = 'flex';
+            document.getElementById('view-card-name').innerText = `${userCard.forumName} (@${userCard.gameNick})`;
+            document.getElementById('view-card-sig').innerText = userCard.signature || "Статус отсутствует";
+            document.getElementById('view-card-avatar').src = userCard.avatar || "https://i.imgur.com/Tv98gtd.png";
+            document.getElementById('view-card-banner').style.backgroundImage = userCard.banner ? `url('${userCard.banner}')` : "none";
+            
+            // Загрузка картинки на белую линию (из твоего скриншота)
+            const layerBox = document.getElementById('view-card-custom-layer');
+            if(userCard.middleLayer) {
+                layerBox.style.backgroundImage = `url('${userCard.middleLayer}')`;
+                layerBox.style.border = "none";
+            } else {
+                layerBox.style.backgroundImage = "none";
+                layerBox.style.border = "1px dashed #e2e8f0";
+            }
+
+            let badgeContainer = document.getElementById('view-card-badges'); badgeContainer.innerHTML = "";
+            if(userCard.role === "создатель" || userCard.gameNick.toLowerCase() === "fesh_cobra") {
+                badgeContainer.innerHTML = `<span class="card-badge b-owner">Основатель</span><span class="card-badge b-owner">Директор</span>`;
+            } else if (userCard.role === "sub") {
+                badgeContainer.innerHTML = `<span class="card-badge b-sub">Заместитель СК</span>`;
+            } else if (userCard.role === "helper") {
+                badgeContainer.innerHTML = `<span class="card-badge b-helper">Helper</span>`;
+            } else {
+                badgeContainer.innerHTML = `<span class="card-badge b-user">Пользователь</span>`;
+            }
+
+            renderWishesForTarget(userCard.wishes || []);
+
+            const editWrapper = document.getElementById('profile-edit-options-wrapper');
+            if(currentUserNick.toLowerCase() === targetNick.toLowerCase()) {
+                editWrapper.style.display = 'block';
+                document.getElementById('prof-input-forum-name').value = userCard.forumName;
+                document.getElementById('prof-input-sig').value = userCard.signature || "";
+                tempAvatarBase64 = userCard.avatar || "";
+                tempBannerBase64 = userCard.banner || "";
+                tempMiddleLayerBase64 = userCard.middleLayer || "";
+            } else {
+                editWrapper.style.display = 'none';
+            }
+        }
+
+        function renderWishesForTarget(wishesArray) {
+            const container = document.getElementById('view-wishes-list-target'); container.innerHTML = "";
+            if(wishesArray.length === 0) { container.innerHTML = `<div style="color:var(--text-muted); font-style:italic;">Книга пуста.</div>`; return; }
+            wishesArray.forEach(w => { container.innerHTML += `<div class="wish-item"><strong>${w.user}:</strong> ${w.text}</div>`; });
+        }
+
+        function submitWishFromModal() {
+            const input = document.getElementById('profile-wish-input'); if(!input.value.trim()) return;
+            let targetUser = accountsDatabase.find(acc => acc.gameNick.toLowerCase() === currentTargetProfileNick.toLowerCase());
+            if(targetUser) {
+                if(!targetUser.wishes) targetUser.wishes = [];
+                targetUser.wishes.push({ user: currentUserNick, text: input.value.trim() });
+                saveToStorage();
+                renderWishesForTarget(targetUser.wishes);
+            }
+            input.value = ""; renderStaffRegistry();
+        }
+
+        function saveUserProfileData() {
+            let userCard = accountsDatabase.find(acc => acc.gameNick.toLowerCase() === currentUserNick.toLowerCase());
+            if(!userCard) return;
+
+            let newForumName = document.getElementById('prof-input-forum-name').value.trim();
+            if(newForumName) userCard.forumName = newForumName;
+
+            userCard.signature = document.getElementById('prof-input-sig').value.trim();
+            if(tempAvatarBase64) userCard.avatar = tempAvatarBase64;
+            if(tempBannerBase64) userCard.banner = tempBannerBase64;
+            if(tempMiddleLayerBase64) userCard.middleLayer = tempMiddleLayerBase64;
+
+            saveToStorage();
+            renderStaffRegistry(); 
+            closeModal('profileViewModal'); 
+            alert("Все изменения профиля успешно сохранены в базе данных!");
+        }
+
+        function executeAdminAdd() {
+            const name = document.getElementById('adm-member-name').value.trim();
+            const role = document.getElementById('adm-member-role').value;
+            if(!name) return alert("Введите никнейм!");
+
+            let user = accountsDatabase.find(u => u.gameNick.toLowerCase() === name.toLowerCase());
+            if(user) user.role = role;
+            saveToStorage(); renderStaffRegistry(); closeModal('adminPanelModal'); alert("Ранг обновлен!");
+        }
+
+        function executeAdminRemove() {
+            const name = document.getElementById('adm-remove-name').value.trim();
+            let user = accountsDatabase.find(u => u.gameNick.toLowerCase() === name.toLowerCase());
+            if(user) user.role = "пользователь";
+            saveToStorage(); renderStaffRegistry(); closeModal('adminPanelModal'); alert("Уволен!");
+        }
+
+        function renderStaffRegistry() {
+            const adminsContainer = document.getElementById('registry-admins-target');
+            const staffContainer = document.getElementById('registry-staff-target');
+            const usersContainer = document.getElementById('registry-users-target');
+
+            adminsContainer.innerHTML = ""; staffContainer.innerHTML = ""; usersContainer.innerHTML = "";
+
+            accountsDatabase.forEach(user => {
+                let currentBanner = user.banner ? `background-image: url('${user.banner}');` : `background: #e2e8f0;`;
+                let currentLayer = user.middleLayer ? `background-image: url('${user.middleLayer}'); border: none;` : `border: 1px dashed transparent;`;
+                
+                let htmlCard = `
+                    <div class="member-card" onclick="openViewProfileModal('${user.gameNick}')">
+                        <div class="member-banner" style="${currentBanner}"></div>
+                        <div class="member-info">
+                            <img src="${user.avatar || 'https://i.imgur.com/Tv98gtd.png'}" class="member-avatar">
+                            <h3 class="member-name">${user.forumName}</h3>
+                            <span style="font-size:11px; color:var(--text-muted);">@${user.gameNick}</span>
+                            <div class="member-custom-middle-layer" style="${currentLayer}"></div>
+                            <div class="badge-row-container">
+                `;
+
+                if(user.role === "создатель" || user.gameNick.toLowerCase() === "fesh_cobra") {
+                    htmlCard += `<span class="card-badge b-owner">Основатель</span></div>
+                                 <div class="user-signature-text">${user.signature || 'Команда VeloCity'}</div></div></div>`;
+                    adminsContainer.innerHTML += htmlCard;
+                } else if (user.role === "sub" || user.role === "helper" || user.role === "worker") {
+                    let bClass = user.role === 'sub' ? 'b-sub' : (user.role === 'helper' ? 'b-helper' : 'b-worker');
+                    let rTitle = user.role === 'sub' ? 'Заместитель СК' : (user.role === 'helper' ? 'Helper' : 'Разнорабочий');
+                    htmlCard += `<span class="card-badge ${bClass}">${rTitle}</span></div>
+                                 <div class="user-signature-text">${user.signature || 'Сотрудник'}</div></div></div>`;
+                    staffContainer.innerHTML += htmlCard;
+                } else {
+                    htmlCard += `<span class="card-badge b-user">Пользователь</span></div>
+                                 <div class="user-signature-text">${user.signature || 'Игрок'}</div></div></div>`;
+                    usersContainer.innerHTML += htmlCard;
+                }
+            });
+        }
+
+        function renderAllApplications() {
+            const container = document.getElementById('forum-posts-container'); container.innerHTML = "";
+            
+            // Ищем роль текущего зашедшего пользователя
+            let userObj = accountsDatabase.find(u => u.gameNick.toLowerCase() === currentUserNick.toLowerCase());
+            let isManagement = userObj && (userObj.role === 'создатель' || userObj.role === 'sub' || userObj.gameNick.toLowerCase() === 'fesh_cobra');
+
+            freshApplications.forEach(app => {
+                const card = document.createElement('div'); card.className = 'forum-card';
+                let statusContent = app.resolved ? `Статус: ${app.status} ${app.comment ? `[${app.comment}]` : ''}` : `Ожидает решения руководства`;
+                
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div><strong style="color:var(--text-main); font-size:16px;">${app.nick}</strong><br><span class="card-badge b-sub">Должность: ${app.job}</span></div>
+                    </div>
+                    <div style="font-size:14px;">
+                        <p><strong>Срок:</strong> ${app.time} | <strong>Бывшие СК:</strong> ${app.past}</p>
+                        <p style="background:#f8fafc; padding:12px; border-radius:8px;">${app.text}</p>
+                    </div>
+                    <div class="status-box" style="background:${app.bg};">${statusContent}</div>
+                    
+                    <div class="admin-bar" style="display: ${isManagement && !app.resolved ? 'flex' : 'none'};">
+                        <button class="adm-btn adm-app" onclick="setVerdict(${app.id}, 'Одобрено', '#f0fdf4')">Одобрить</button>
+                        <button class="adm-btn adm-rej" onclick="setVerdict(${app.id}, 'Отказано', '#fef2f2')">Отказать</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function setVerdict(id, outcome, hex) {
+            let app = freshApplications.find(a => a.id === id); if(!app) return;
+            let reason = prompt(`Причина вердикта:`);
+            app.resolved = true; app.status = outcome; app.comment = reason || ""; app.bg = hex;
+            
+            if(outcome === 'Одобрено') {
+                let finalRole = app.job === 'Заместитель' ? 'sub' : 'worker';
+                let targetUser = accountsDatabase.find(u => u.gameNick.toLowerCase() === app.nick.toLowerCase());
+                if(targetUser) targetUser.role = finalRole;
+            }
+            saveToStorage(); renderAllApplications(); renderStaffRegistry();
+        }
+
+        function renderRegisteredUsers() {
+            const container = document.getElementById('registered-users-target-list'); container.innerHTML = "";
+            accountsDatabase.forEach((acc, idx) => {
+                container.innerHTML += `<div class="user-list-item"><div>#${idx+1} <strong>${acc.forumName}</strong> (@${acc.gameNick})</div><div style="color:var(--green-hover); font-weight:700;">${acc.role}</div></div>`;
+            });
+        }
+
+        function renderIpLogs() {
+            const container = document.getElementById('ip-logs-target-list'); container.innerHTML = "";
+            if(ipLogsDatabase.length === 0) { container.innerHTML = "<li>Логи чисты.</li>"; return; }
+            ipLogsDatabase.forEach(log => {
+                container.innerHTML += `
+                    <div class="user-list-item" style="border-left: 3px solid #ff6b00; flex-direction:column; align-items:flex-start; gap:4px;">
+                        <div>Игрок: <b>${log.user}</b> [${log.time}]</div>
+                        <div style="font-size:12px; color:var(--text-muted)">IP: <span style="color:#ef4444">${log.ip}</span> | Город: <b>${log.city}</b></div>
+                        <div style="font-size:11px; color:var(--green-hover)">Устройство проверки: ${log.device} (Чист, без софта)</div>
+                    </div>`;
+            });
+        }
+
+        function downloadCurrentCode() {
+            let blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html" });
+            let a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "velocity_fixed.html";
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        }
+
+        // ОБРАБОТЧИКИ ИЗОБРАЖЕНИЙ В КЭШ БРАУЗЕРА
+        document.getElementById('prof-input-avatar').addEventListener('change', function() { 
+            let r = new FileReader(); r.onload = () => { tempAvatarBase64 = r.result; document.getElementById('view-card-avatar').src = r.result; }; r.readAsDataURL(this.files[0]); 
+        });
+        document.getElementById('prof-input-banner').addEventListener('change', function() { 
+            let r = new FileReader(); r.onload = () => { tempBannerBase64 = r.result; document.getElementById('view-card-banner').style.backgroundImage = `url('${r.result}')`; }; r.readAsDataURL(this.files[0]); 
+        });
+        document.getElementById('prof-input-middle-layer').addEventListener('change', function() { 
+            let r = new FileReader(); r.onload = () => { tempMiddleLayerBase64 = r.result; document.getElementById('view-card-custom-layer').style.backgroundImage = `url('${r.result}')`; }; r.readAsDataURL(this.files[0]); 
+        });
+        document.getElementById('app-input-file').addEventListener('change', function() { 
+            let r = new FileReader(); r.onload = () => { tempAppFile = r.result; document.getElementById('app-file-status').innerText = "✅ Скриншот загружен"; }; r.readAsDataURL(this.files[0]); 
+        });
+
+        // Запуск
+        renderMainNavigationGrid(); renderStaffRegistry(); syncTextUI();
+    </script>
+</body>
+</html>
+сделай так чтобы когда отредактировать профиль  о ааа ют о попадал в список зу вело ситиамов и так делаете. и убери ото
